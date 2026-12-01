@@ -12,7 +12,7 @@ const getCurrentUser = (req, res, next) => {
 
   User.findById(_id)
     .orFail()
-    .then((user) => res.send(user))
+    .then((user) => res.send({ name: user.name, email: user.email }))
     .catch((err) => {
       if (err.name === "CastError") {
         return next(new BadRequestError("Invalid data provided."));
@@ -25,7 +25,7 @@ const getCurrentUser = (req, res, next) => {
 };
 
 const createUser = (req, res, next) => {
-  const { name, avatar, email, password } = req.body;
+  const { name, email, password } = req.body;
 
   if (!email || !password) {
     return next(new BadRequestError("Email and password are required."));
@@ -33,7 +33,7 @@ const createUser = (req, res, next) => {
 
   return bcrypt
     .hash(password, 10)
-    .then((hash) => User.create({ name, avatar, email, password: hash }))
+    .then((hash) => User.create({ name, email, password: hash }))
     .then((user) => {
       const userObj = user.toObject();
       delete userObj.password;
@@ -72,31 +72,8 @@ const userLogin = (req, res, next) => {
     });
 };
 
-const updateUser = (req, res, next) => {
-  const { name, avatar } = req.body;
-  const { _id } = req.user;
-
-  User.findByIdAndUpdate(
-    _id,
-    { name, avatar },
-    { new: true, runValidators: true }
-  )
-    .orFail()
-    .then((user) => res.send(user))
-    .catch((err) => {
-      if (err.name === "ValidationError" || err.name === "CastError") {
-        return next(new BadRequestError("Invalid data provided."));
-      }
-      if (err.name === "DocumentNotFoundError") {
-        return next(new NotFoundError("User not found."));
-      }
-      return next(err);
-    });
-};
-
 module.exports = {
   getCurrentUser,
   createUser,
   userLogin,
-  updateUser,
 };

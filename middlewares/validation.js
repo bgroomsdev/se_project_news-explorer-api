@@ -8,20 +8,30 @@ const validateURL = (value, helpers) => {
   return helpers.error("string.uri");
 };
 
-const validateClothingItem = celebrate({
+const validateArticle = celebrate({
   body: Joi.object().keys({
-    name: Joi.string().required().min(2).max(30).messages({
-      "string.min": 'The minimum length of the "name" field is 2',
-      "string.max": 'The maximum length of the "name" field is 30',
-      "string.empty": 'The "name" field must be filled in',
+    keyword: Joi.string().required().messages({
+      "string.empty": 'The "keyword" field must be filled in',
     }),
-    imageUrl: Joi.string().required().custom(validateURL).messages({
-      "string.empty": 'The "imageUrl" field must be filled in',
-      "string.uri": 'The "imageUrl" field must be a valid url',
+    title: Joi.string().required().messages({
+      "string.empty": 'The "title" field must be filled in',
     }),
-    weather: Joi.string().required().valid("hot", "warm", "cold").messages({
-      "string.empty": 'The "weather" field must be filled in',
-      "any.only": 'The "weather" field must be one of: hot, warm, cold',
+    text: Joi.string().required().messages({
+      "string.empty": 'The "text" field must be filled in',
+    }),
+    date: Joi.string().required().messages({
+      "string.empty": 'The "date" field must be filled in',
+    }),
+    source: Joi.string().required().messages({
+      "string.empty": 'The "source" field must be filled in',
+    }),
+    link: Joi.string().required().custom(validateURL).messages({
+      "string.empty": 'The "link" field must be filled in',
+      "string.uri": 'The "link" field must be a valid url',
+    }),
+    image: Joi.string().required().custom(validateURL).messages({
+      "string.empty": 'The "image" field must be filled in',
+      "string.uri": 'The "image" field must be a valid url',
     }),
   }),
 });
@@ -32,10 +42,6 @@ const validateUser = celebrate({
       "string.min": 'The minimum length of the "name" field is 2',
       "string.max": 'The maximum length of the "name" field is 30',
       "string.empty": 'The "name" field must be filled in',
-    }),
-    avatar: Joi.string().required().custom(validateURL).messages({
-      "string.empty": 'The "avatar" field must be filled in',
-      "string.uri": 'The "avatar" field must be a valid url',
     }),
     email: Joi.string().required().email().messages({
       "string.empty": 'The "email" field must be filled in',
@@ -61,31 +67,16 @@ const validateUserLogin = celebrate({
 
 const validateId = celebrate({
   params: Joi.object().keys({
-    itemId: Joi.string().hex().length(24).messages({
+    articleId: Joi.string().hex().length(24).required().messages({
       "string.hex": "The id must be a hexadecimal value",
       "string.length": "The id must be 24 characters long",
     }),
   }),
 });
 
-const validateUserUpdate = celebrate({
-  body: Joi.object().keys({
-    name: Joi.string().required().min(2).max(30).messages({
-      "string.min": 'The minimum length of the "name" field is 2',
-      "string.max": 'The maximum length of the "name" field is 30',
-      "string.empty": 'The "name" field must be filled in',
-    }),
-    avatar: Joi.string().required().custom(validateURL).messages({
-      "string.empty": 'The "avatar" field must be filled in',
-      "string.uri": 'The "avatar" field must be a valid url',
-    }),
-  }),
-});
-
 module.exports = {
   validateUser,
-  validateClothingItem,
+  validateArticle,
   validateUserLogin,
   validateId,
-  validateUserUpdate,
 };
