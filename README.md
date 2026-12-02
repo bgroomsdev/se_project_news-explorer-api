@@ -37,5 +37,5 @@ Deployed on a [Google Cloud VM]()
 
 ## Links
 
-[Front end repository](https://github.com/bgroomsdev/se_project_news-explorer)
-[API]()
+- [Front end repository](https://github.com/bgroomsdev/se_project_news-explorer)
+- [API]()
