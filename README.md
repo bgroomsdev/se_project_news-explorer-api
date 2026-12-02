@@ -33,9 +33,9 @@ The server runs on port 3000 by default.
 
 ## Deployed Project
 
-Deployed on a [Google Cloud VM]()
+Deployed on a [Google Cloud VM](FutureFrontendDeployment)
 
 ## Links
 
 - [Front end repository](https://github.com/bgroomsdev/se_project_news-explorer)
-- [API]()
+- [API](https://newsapi.okzk.com)
