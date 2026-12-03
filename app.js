@@ -4,9 +4,7 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 const { errors } = require("celebrate");
 const mainRouter = require("./routes/index");
-const { createUser, userLogin } = require("./controllers/users");
 const errorHandler = require("./middlewares/error-handler");
-const { validateUser, validateUserLogin } = require("./middlewares/validation");
 const { requestLogger, errorLogger } = require("./middlewares/logger");
 const { MONGO_URL } = require("./utils/config");
 
@@ -20,9 +18,6 @@ app.use(cors());
 app.use(express.json());
 
 app.use(requestLogger);
-
-app.post("/signin", validateUserLogin, userLogin);
-app.post("/signup", validateUser, createUser);
 
 app.use("/", mainRouter);
 
