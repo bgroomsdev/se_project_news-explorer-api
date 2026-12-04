@@ -2,6 +2,10 @@
 
 Back end for the News Explorer app. It handles user registration and login, and lets signed-in users save and delete news articles.
 
+## Deployed Project
+
+Deployed on a [Google Cloud VM](https://newsexplorer.okzk.com)
+
 ## Technologies
 
 - Node.js and Express
@@ -25,15 +29,34 @@ Protected routes need the header `Authorization: Bearer <token>`.
 
 ## Running locally
 
-    npm install
-    npm run dev     # development, hot reload
-    npm start       # production
+1. Install dependencies:
 
-The server runs on port 3000 by default.
+   ```bash
+   npm install
+   ```
 
-## Deployed Project
+2. Make sure MongoDB is running locally. By default the server connects to `mongodb://127.0.0.1:27017/news_explorer_db`.
 
-Deployed on a [Google Cloud VM](https://newsexplorer.okzk.com)
+3. (Optional) Create a `.env` file in the project root to override the defaults:
+
+   ```
+   JWT_SECRET=your-secret-here
+   MONGO_URL=mongodb://127.0.0.1:27017/news_explorer_db
+   PORT=3000
+   ```
+
+   Without a `.env`, the server uses a development secret and the defaults above. Always set your own `JWT_SECRET` in production.
+
+4. Start the server:
+
+   ```bash
+   npm run dev     # development, hot reload
+   npm start       # production
+   ```
+
+## Deployment
+
+The API runs on a Google Cloud VM. nginx proxies `api.newsexplorer.okzk.com` to the Node server on port 3002, and pm2 keeps it running. HTTPS certificates come from Let's Encrypt.
 
 ## Links
 
